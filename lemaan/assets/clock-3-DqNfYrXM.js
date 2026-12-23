@@ -1,0 +1,1 @@
+import{Tt as e}from"./index-Ba3SREJC.js";var t={name:`chevrons-down`,size:24,node:[[`path`,{d:`m7 6 5 5 5-5`,key:`1lc07p`}],[`path`,{d:`m7 13 5 5 5-5`,key:`1d48rs`}]]};t.node;var n=e(t),r={name:`clock-3`,size:24,node:[[`circle`,{cx:`12`,cy:`12`,r:`10`,key:`1mglay`}],[`path`,{d:`M12 6v6h4`,key:`135r8i`}]]};r.node;var i=e(r);export{n,i as t};

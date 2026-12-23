@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-C29kUG2a.js";import{t}from"./DafLearningTab-UzshJLXB.js";import{t as n}from"./ClassicShell-WxiuxRve.js";var r=e();function i(){return(0,r.jsx)(n,{children:(0,r.jsx)(t,{isVisible:!0})})}export{i as default};
