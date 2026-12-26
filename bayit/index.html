@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הבית שלי</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#221e1b">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="הבית שלכם: תוכניות, דגם, תמונות ומשימות, במקום אחד.">
+<meta property="og:title" content="הבית שלי">
+<meta property="og:description" content="הבית שלכם: תוכניות, דגם, תמונות ומשימות, במקום אחד.">
+<meta property="og:image" content="https://ticnutai.github.io/bayit/icon-512.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<base href="v41/">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.js","three/addons/":"./vendor/addons/","@capacitor/core":"./vendor/capacitor.js"}}</script>
+</head>
+<body>
+<div id="app">
+  <div id="stagewrap">
+    <video id="cam" hidden playsinline muted></video><div id="stage" aria-label="דגם תלת־ממדי של הבית"></div>
+    <img id="still" alt="" hidden>
+    <div id="wait" hidden><span>טוען את הדגם…</span></div>
+    <div id="show" hidden></div>
+    <div id="top"></div>
+    <div id="mini" hidden></div>
+  </div>
+  <div id="sheet"><button id="grip" data-act="grip" aria-controls="panel" aria-expanded="true" aria-label="להוריד את הכפתורים"><i></i></button><div id="panel"></div></div>
+  <div id="page"></div>
+  <nav id="tabs" aria-label="לשוניות"></nav>
+  <div id="over" hidden></div>
+  <div id="pal" hidden></div>
+  <div id="toast" role="status" hidden></div>
+</div>
+<div id="boot" style="position:fixed;inset:0;display:grid;place-items:center;color:#d9c9ae;font:18px Arial,sans-serif;pointer-events:none">טוען…</div>
+<script>
+// הדף הציבורי של "הבית שלי" (כניסה בקישור). הדף מסמן את עצמו, כדי שלא יהיה בו חיבור של מנהל
+window.__bayitPublic = 1; window.__wait = 1;
+if (![].at) Array.prototype.at = String.prototype.at = function (n) { n = Math.trunc(n) || 0; if (n < 0) n += this.length; return this[n]; };
+(function () {
+  // הקוד שבקישור נקרא ונמחק משורת הכתובת כבר כאן, לפני שהאפליקציה נטענת: גם ברשת איטית הוא לא נשאר מול העיניים
+  var d = (location.hash || '').replace(/\D/g, ''); if (d.length === 8) window.__bayitCode = d;
+  if (location.hash) try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { }
+  var app = document.getElementById('app'), boot = document.getElementById('boot'), done = function () { if (boot) boot.remove(); boot = null; };
+  var say = function (t, again) { done(); app.innerHTML = '<div style="padding:40px 24px;font-size:19px;line-height:1.6"><p>' + t + '</p>' + (again ? '<p><button onclick="location.reload()" style="font:inherit;padding:12px 22px;border-radius:12px;border:1px solid #a98;background:none;color:inherit">לנסות שוב</button></p>' : '') + '</div>'; };
+  // הדף נפתח רק ישירות, לא בתוך דף אחר: כך דף זר לא יכול להציג אותו מתחת לכפתורים משלו
+  if (self !== top) return say('את הדף הזה פותחים ישירות, ולא בתוך דף אחר.');
+  var w = setInterval(function () { if (window.__app || document.getElementById('gate')) { clearInterval(w); done(); } }, 150);
+  var m = document.createElement('script'); m.type = 'module'; m.src = 'app.js';
+  m.onerror = function () { clearInterval(w); say('הדף לא נטען עד הסוף. בדקו את החיבור לרשת ונסו שוב.', 1); };
+  document.body.appendChild(m);
+})();
+</script>
+</body>
+</html>
